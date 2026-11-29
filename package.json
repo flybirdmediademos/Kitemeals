@@ -13,7 +13,7 @@
     "deploy:ftp": "node ftpDeploy.js"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
