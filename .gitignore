@@ -1,0 +1,51 @@
+# Fly Bird Media - Git Ignore Rules
+# Project: Kite Meals (Warangal, Telangana)
+# Repository: https://github.com/flybirdmediademos/Kitemeals.git
+
+# Environment and secrets (CRITICAL: Never commit secrets)
+.env
+.env.local
+.env.*.local
+config.php
+
+# Databases and dumps
+*.db
+*.sqlite*
+*.sql
+!database/migrations/
+!database/migrations/*.sql
+!database/seed.sql
+
+# Uploads and customer files
+uploads/
+uploads/customer/
+storage/
+
+# Dependencies and build outputs
+node_modules/
+vendor/
+dist/
+build/
+.shopify/
+
+# Archives and logs
+*.zip
+*.tar.gz
+*.rar
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Deployment scripts & Editor configs
+.vscode/sftp.json
+.vscode/
+.idea/
+*.sublime-workspace
+ftpDeploy.js
+sftpDeploy.js
+
+# Operating System temporary files
+.DS_Store
+Thumbs.db
+desktop.ini

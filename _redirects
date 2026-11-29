@@ -1,0 +1,6 @@
+# Cloudflare Pages 301 Permanent Redirects
+# Format: /old-path /new-path 301
+# Never delete or change a public URL without configuring a 301 redirect here.
+
+/home / 301
+/index.html / 301

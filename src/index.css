@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --color-ivory: #FAF8F5;
+  --color-ivory-light: #FFFDF9;
+  --color-ivory-dark: #F0ECE4;
+  --color-brand-green: #144A29;
+  --color-brand-green-dark: #0D381E;
+  --color-brand-green-light: #EAF4EE;
+  --color-brand-green-tint: #F2F8F4;
+  --color-brand-orange: #E8590C;
+  --color-brand-orange-dark: #C2410C;
+  --color-brand-orange-light: #FFF3EB;
+  --color-orange: #E8590C;
+  --color-orange-dark: #C2410C;
+  --color-orange-light: #FFF3EB;
+  --color-charcoal: #112217;
+  --color-charcoal-muted: #4B5A50;
+  --color-charcoal-light: #7E8C82;
+  --color-green: #144A29;
+  --color-green-light: #EAF4EE;
+  --color-border: #E2E8E3;
+  --color-card-border: #E0E7E2;
+  
+  --shadow-sm: 0 1px 3px rgba(20, 74, 41, 0.05), 0 1px 2px rgba(20, 74, 41, 0.03);
+  --shadow-md: 0 4px 14px rgba(20, 74, 41, 0.08), 0 2px 4px rgba(20, 74, 41, 0.04);
+  --shadow-lg: 0 12px 28px rgba(20, 74, 41, 0.12), 0 4px 8px rgba(20, 74, 41, 0.06);
+  --shadow-hover: 0 16px 36px rgba(232, 89, 12, 0.16), 0 4px 12px rgba(20, 74, 41, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CBB9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B9AD98;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes floatKite {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: floatKite 3s ease-in-out infinite;
+}
+
+.skeleton-loading {
+  background: linear-gradient(90deg, #EBE5D8 25%, #F7F3EB 50%, #EBE5D8 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s infinite;
+}
+
+@keyframes skeletonPulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Base Utility Classes */
+.bg-ivory { background-color: var(--color-ivory); }
+.bg-ivory-light { background-color: var(--color-ivory-light); }
+.bg-ivory-dark { background-color: var(--color-ivory-dark); }
+.text-charcoal { color: var(--color-charcoal); }
+.text-charcoal-muted { color: var(--color-charcoal-muted); }
+.text-orange { color: var(--color-orange); }
+.bg-orange { background-color: var(--color-orange); }
+
+.kite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kite-badge-orange {
+  background-color: var(--color-orange-light);
+  color: var(--color-orange-dark);
+}
+
+.kite-badge-green {
+  background-color: var(--color-green-light);
+  color: var(--color-green);
+}
+
+.kite-badge-demo {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.glass-header {
+  background-color: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-hover {
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Dietary indicator symbols */
+.diet-symbol {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.diet-veg {
+  border-color: #15803D;
+}
+.diet-veg::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: #15803D;
+  border-radius: 50%;
+}
+.diet-non-veg {
+  border-color: #DC2626;
+}
+.diet-non-veg::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #DC2626;
+}
+
+/* Print Receipt Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: white;
+    color: black;
+  }
+}
