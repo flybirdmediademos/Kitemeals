@@ -4,12 +4,16 @@
   "private": true,
   "description": "Premium multi-restaurant food ordering and delivery platform for Warangal, Telangana - Kite Meals",
   "scripts": {
+    "build": "vite build",
     "dev": "node server/index.js",
     "dev:client": "vite",
     "build:client": "vite build",
     "start": "node server/index.js",
     "deploy": "node sftpDeploy.js",
     "deploy:ftp": "node ftpDeploy.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -33,6 +37,7 @@
     "react-router-dom": "^6.26.1",
     "ssh2-sftp-client": "^12.1.1",
     "tailwindcss": "^3.4.17",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "wrangler": "^4.169.1"
   }
 }
